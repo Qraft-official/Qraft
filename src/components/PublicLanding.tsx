@@ -18,7 +18,7 @@ export function PublicLanding({
           ひらめきを競う問題SNS
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-[#c5cdd6]">
-          Qraftは、数学・物理・化学の面白い問題を見つけ、自分で解き、みんなの結果や解法を楽しむための場所です。タイムラインの感想ではなく、問題そのものが主役です。
+          Qraft（クラフト）は、ひらめき問題や論理クイズに挑戦し、解法を共有して競い合える問題SNSです。公開問題やQraft公式厳選問題は、ログインなしでも挑戦できます。
         </p>
       </section>
 

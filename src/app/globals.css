@@ -188,10 +188,15 @@ html.qraft-scroll-lock body {
     aspect-ratio: auto;
     width: 100%;
     max-width: 100%;
-    height: auto;
-    min-height: 220px;
-    max-height: none;
-    flex: 1 1 auto;
+    height: clamp(11rem, 36dvh, 16rem);
+    min-height: 11rem;
+    max-height: 16rem;
+    flex: 0 0 auto;
+  }
+  .composer-dialog.composer-wizard-s1:has(.qraft-math-kb) .notebook-stage {
+    height: clamp(8.5rem, 24dvh, 12rem);
+    min-height: 8.5rem;
+    max-height: 12rem;
   }
 }
 

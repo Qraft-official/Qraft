@@ -91,9 +91,10 @@ const ROOT_ROWS =
   ".ML__latex > .ML__mtable > .col-align-l > .ML__vlist-t > .ML__vlist-r > .ML__vlist";
 
 /**
- * MathLive lays the formula out with `white-space: nowrap` and `width:
- * min-content` inside its shadow root, so long lines run past the field. The
- * rules can only be reached by injecting a stylesheet into that shadow root.
+ * MathLive lays formulas out with `white-space: nowrap` inside its shadow
+ * root. Keep that layout intact (wrapping can break fractions and matrices),
+ * and make the content viewport scroll horizontally instead. The rules can
+ * only be reached by injecting a stylesheet into that shadow root.
  */
 export function enableMathfieldWrapping(mf: MathfieldElement) {
   const root = mf.shadowRoot;
@@ -106,23 +107,23 @@ export function enableMathfieldWrapping(mf: MathfieldElement) {
       display: block !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
-      overflow-x: hidden !important;
+      overflow-x: auto !important;
+      overflow-y: visible !important;
       max-width: 100% !important;
+      overscroll-behavior-inline: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .ML__latex {
-      white-space: normal !important;
-      width: auto !important;
-      max-width: 100% !important;
-      overflow-wrap: anywhere !important;
-      word-break: break-word !important;
-      /* Wrapped rows would otherwise collide: MathLive sizes its boxes for a
-         single line and relies on struts for vertical spacing. */
-      line-height: 1.8 !important;
+      white-space: nowrap !important;
+      width: max-content !important;
+      min-width: 100% !important;
+      max-width: none !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
     }
     .ML__base {
-      width: auto !important;
-      max-width: 100% !important;
-      white-space: normal !important;
+      max-width: none !important;
+      white-space: nowrap !important;
     }
     .ML__caret,
     .ML__text-caret {

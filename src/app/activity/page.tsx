@@ -1,21 +1,12 @@
 "use client";
 
 import { UserAvatar } from "@/components/UserAvatar";
+import { RelativeTime } from "@/components/RelativeTime";
 import { TIER_NAMES } from "@/lib/constants";
 import { RIVAL_ACTIVITY } from "@/lib/mock-data";
 import { useApp } from "@/lib/store";
 import { Swords } from "lucide-react";
 import Link from "next/link";
-
-function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return "今";
-  if (m < 60) return `${m}分`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}時間`;
-  return `${Math.floor(h / 24)}日`;
-}
 
 export default function ActivityPage() {
   const { users, me, follows, toggleFollow, sprint, activities, userOf, getPost } = useApp();
@@ -77,7 +68,9 @@ export default function ActivityPage() {
                       </span>
                     )}
                   </p>
-                  <p className="text-[11px] text-muted">{timeAgo(a.createdAt)}</p>
+                  <p className="text-[11px] text-muted">
+                    <RelativeTime dateTime={a.createdAt} />
+                  </p>
                 </div>
               </div>
             );

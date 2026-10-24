@@ -1,6 +1,7 @@
 "use client";
 
 import { EmptyState } from "@/components/UiStates";
+import { RelativeTime } from "@/components/RelativeTime";
 import { useApp } from "@/lib/store";
 import {
   Bell,
@@ -12,25 +13,6 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-
-function formatWhen(iso: string) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const diff = Date.now() - d.getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return "今";
-  if (m < 60) return `${m}分前`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}時間前`;
-  const day = Math.floor(h / 24);
-  if (day < 7) return `${day}日前`;
-  return d.toLocaleString("ja-JP", {
-    month: "numeric",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 function kindOf(title: string, message: string) {
   const t = `${title}${message}`;
@@ -115,7 +97,9 @@ export default function NotificationsPage() {
                       <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#c5cdd6]">
                         {n.message}
                       </p>
-                      <p className="mt-2 text-xs text-muted">{formatWhen(n.createdAt)}</p>
+                      <p className="mt-2 text-xs text-muted">
+                        <RelativeTime dateTime={n.createdAt} />
+                      </p>
                     </div>
                   </div>
                 </button>

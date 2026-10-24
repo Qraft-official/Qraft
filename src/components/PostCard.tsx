@@ -51,6 +51,7 @@ import { SimilarProblems } from "./SimilarProblems";
 import { SeriesAssignSheet, SeriesNav } from "./SeriesNav";
 import { ProblemSolveStats } from "./ProblemSolveStats";
 import { readQuoteRef, stripQuoteRef } from "@/lib/quote-ref";
+import { RelativeTime } from "./RelativeTime";
 
 function isTypedNotebook(post: Post) {
   if (post.solutionFormat === "typed") return true;
@@ -82,16 +83,6 @@ function typedNotebookPages(post: Post) {
     return [{ id: `${post.id}-typed`, latex, doodle: 0 }];
   }
   return [];
-}
-
-function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return "今";
-  if (m < 60) return `${m}分`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}時間`;
-  return `${Math.floor(h / 24)}日`;
 }
 
 export function PostCard({
@@ -214,7 +205,10 @@ export function PostCard({
                 </Link>
                 <VerifiedBadge show={authorVerified(author.id)} tone={verifiedBadgeTone(author)} />
                 <span className="truncate text-muted">@{author.handle}</span>
-                <span className="text-muted">· {timeAgo(post.createdAt)}</span>
+                <span className="text-muted">
+                  ·{" "}
+                  <RelativeTime dateTime={post.createdAt} />
+                </span>
               </div>
               {author.school && (
               <p className="truncate text-xs text-muted">{author.school}</p>

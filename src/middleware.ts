@@ -1,5 +1,5 @@
 import { ADSENSE_FRAME_ANCESTORS_CSP } from "@/lib/adsense";
-import { isNoIndexPath } from "@/lib/public-routes";
+import { isIndexablePublicPath, isNoIndexPath } from "@/lib/public-routes";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
@@ -15,7 +15,10 @@ export function middleware(request: NextRequest) {
   res.headers.delete("x-frame-options");
   res.headers.set("Content-Security-Policy", ADSENSE_FRAME_ANCESTORS_CSP);
   if (isNoIndexPath(request.nextUrl.pathname)) {
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    const isReadableProblem = /^\/p\/[^/]+$/.test(request.nextUrl.pathname);
+    res.headers.set("X-Robots-Tag", isReadableProblem ? "noindex, follow" : "noindex, nofollow");
+  } else if (isIndexablePublicPath(request.nextUrl.pathname)) {
+    res.headers.delete("X-Robots-Tag");
   }
   return res;
 }

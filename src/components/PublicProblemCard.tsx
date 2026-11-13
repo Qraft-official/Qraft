@@ -16,6 +16,17 @@ function modeLabel(preview: PublicProblemPreview) {
   return "教えてQrafter!";
 }
 
+function publishedDate(value: string) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  return new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "Asia/Tokyo",
+  }).format(date);
+}
+
 export function PublicProblemCard({
   preview,
   href,
@@ -53,7 +64,14 @@ export function PublicProblemCard({
       </header>
       {preview.isOfficial ? (
         <p className="mt-2 text-xs font-bold text-[#c5cdd6]">Qraft <span className="text-muted">@qraft</span></p>
-      ) : null}
+      ) : (
+        <p className="mt-2 text-xs text-muted">
+          Qraftユーザー投稿
+          {publishedDate(preview.createdAt) ? (
+            <> · <time dateTime={preview.createdAt}>{publishedDate(preview.createdAt)}</time></>
+          ) : null}
+        </p>
+      )}
       <h2 className="mt-2 max-w-full break-words text-base font-black text-white">{title}</h2>
       {body ? (
         <div className="mt-2 min-w-0 max-w-full overflow-x-hidden text-sm leading-relaxed text-[#e7e9ea]">

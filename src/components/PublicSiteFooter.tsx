@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/blog", label: "Qraftコラム" },
   { href: "/about", label: "Qraftについて" },
   { href: "/contact", label: "お問い合わせ" },
+  { href: "/content-policy", label: "投稿・コンテンツ方針" },
   { href: "/terms", label: "利用規約" },
   { href: "/privacy", label: "プライバシーポリシー" },
 ] as const;

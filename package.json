@@ -13,6 +13,7 @@
     "test:relative-time": "npx tsx scripts/verify-relative-time.ts",
     "test:profile-rls": "npx tsx scripts/verify-profile-signup-rls.ts",
     "test:official": "node scripts/verify-official-problems.mjs",
+    "test:content-quality": "node scripts/verify-content-quality.mjs",
     "lint": "eslint"
   },
   "dependencies": {

@@ -8,6 +8,7 @@ import { asProblemAnswerType, sanitizeAnswerOptions, type AnswerOption, type Pro
 import { rankRelatedProblems, type RelatedProblemCard } from "@/lib/related-problems";
 import type { NotePage, Subject } from "@/lib/types";
 import { getOfficialProblemPreview, getOfficialProblemPreviews } from "@/lib/official-problems";
+import { isApprovedGeneralProblemId } from "@/lib/public-routes";
 
 /**
  * Safe public columns only.
@@ -261,7 +262,9 @@ export async function fetchRelatedPublicProblems(
 export async function fetchPublicProblemIdsForSitemap(
   limit = 80,
 ): Promise<{ id: string; createdAt: string }[]> {
-  const databaseRows = await fetchPublicProblemPreviews(limit);
+  const databaseRows = (await fetchPublicProblemPreviews(limit)).filter((row) =>
+    isApprovedGeneralProblemId(row.id),
+  );
   const rows = [...getOfficialProblemPreviews(), ...databaseRows].filter(
     (row, index, allRows) => allRows.findIndex((candidate) => candidate.id === row.id) === index,
   );

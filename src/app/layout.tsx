@@ -4,7 +4,8 @@ import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 import { AppDialogHost } from "@/components/AppDialogHost";
 import { AppProvider } from "@/lib/store";
 import { AppShell } from "@/components/AppShell";
-import { ADSENSE_CLIENT_ID, adsenseScriptSrc } from "@/lib/adsense";
+import { AdSenseScript } from "@/components/AdSenseScript";
+import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
 import { CANONICAL_ORIGIN, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/constants";
 import "./globals.css";
 import React from "react";
@@ -82,20 +83,12 @@ export default function RootLayout({
       style={{ minHeight: "100vh", backgroundColor: "#0b1220", color: "#e7e9ea" }}
       suppressHydrationWarning
     >
-      {ADSENSE_CLIENT_ID ? (
-        <head>
-          <script
-            async
-            src={adsenseScriptSrc(ADSENSE_CLIENT_ID)}
-            crossOrigin="anonymous"
-          />
-        </head>
-      ) : null}
       <body
         className="bg-[#0b1220] text-[#e7e9ea] antialiased"
         style={{ minHeight: "100vh", backgroundColor: "#0b1220", color: "#e7e9ea" }}
         suppressHydrationWarning
       >
+        <AdSenseScript />
         <noscript>
           <div
             style={{

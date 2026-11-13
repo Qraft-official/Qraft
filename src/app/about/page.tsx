@@ -56,6 +56,15 @@ export default function AboutPage() {
       <p className="mt-8 text-sm text-muted">
         公開中の問題は未ログインでも読めます。解答・投稿・リアクションにはアカウントが必要です。
       </p>
+      <section className="mt-8 rounded-2xl border border-gray-800 bg-white/[0.025] p-5">
+        <h2 className="text-lg font-black">投稿とコンテンツの運営方針</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          ユーザー投稿の公開、検索エンジンへの掲載、広告掲載は別々に判断します。不適切な投稿や著作権に関する連絡も受け付けています。
+        </p>
+        <Link href="/content-policy" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-sky-400">
+          投稿・コンテンツ方針を見る
+        </Link>
+      </section>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <Link
           href="/discover"

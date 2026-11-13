@@ -1,6 +1,7 @@
 import { ProblemGate } from "@/components/ProblemGate";
 import { PublicProblemView } from "@/components/PublicProblemView";
 import { CANONICAL_ORIGIN } from "@/lib/constants";
+import { isProblemIndexEligibleId } from "@/lib/public-routes";
 import { fetchPublicProblemPreview, fetchRelatedPublicProblems } from "@/lib/public-catalog";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -20,6 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const description = (preview.body || preview.title || "Qraftの公開問題").replace(/\s+/g, " ").trim().slice(0, 160);
   const title = preview.title.trim() || "問題";
+  const indexEligible = isProblemIndexEligibleId(preview.id);
+  if (!indexEligible) {
+    return {
+      title,
+      description,
+      robots: { index: false, follow: true },
+    };
+  }
   return {
     title,
     description,

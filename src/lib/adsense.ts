@@ -1,3 +1,5 @@
+import { isAdsenseContentPath } from "@/lib/public-routes";
+
 export const ADSENSE_CLIENT_ID = (
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3606701928621609"
 ).trim();
@@ -18,9 +20,12 @@ export function shouldInsertInFeedAd(index: number, totalPosts: number, every = 
 }
 
 export function isGoogleInFeedPath(pathname: string | null | undefined) {
-  if (!pathname) return false;
-  if (pathname === "/" || pathname === "/discover") return true;
-  return /^\/p\/[^/]+$/.test(pathname);
+  return isAdsenseEligiblePath(pathname);
+}
+
+/** Auto ads and manual units share one route-level safety gate. */
+export function isAdsenseEligiblePath(pathname: string | null | undefined) {
+  return isAdsenseContentPath(pathname);
 }
 
 /** Google AdSense site preview loads the site in an iframe from these origins. */

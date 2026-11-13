@@ -7,6 +7,7 @@ import type { PublicProblemPreview } from "@/lib/public-catalog";
 import type { RelatedProblemCard } from "@/lib/related-problems";
 import { CANONICAL_ORIGIN, SUBJECT_LABEL } from "@/lib/constants";
 import { difficultyLabel } from "@/lib/difficulty";
+import { isProblemAdEligibleId, isProblemIndexEligibleId } from "@/lib/public-routes";
 import Link from "next/link";
 
 function modeLabel(preview: PublicProblemPreview) {
@@ -38,6 +39,8 @@ export function PublicProblemView({
   }
 
   const hasContent = Boolean(preview.title.trim() || preview.body.trim() || preview.photo || preview.pages?.length);
+  const indexEligible = isProblemIndexEligibleId(preview.id);
+  const adEligible = isProblemAdEligibleId(preview.id);
   const hints = preview.hints ?? [];
   const explanation = preview.explanation?.trim() ?? "";
   const jsonLd = {
@@ -54,7 +57,9 @@ export function PublicProblemView({
 
   return (
     <main className="min-w-0 max-w-full overflow-x-hidden pb-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {indexEligible ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      ) : null}
       <div className="border-b border-gray-800 px-4 py-4">
         <Link href="/discover" className="text-sm font-bold text-muted">
           ← Discover
@@ -66,6 +71,15 @@ export function PublicProblemView({
         </p>
       </div>
       <PublicProblemCard preview={preview} />
+      {!preview.isOfficial ? (
+        <div className="border-b border-gray-800 px-4 py-3 text-xs leading-relaxed text-muted">
+          <span>Qraftユーザー投稿</span>
+          <span aria-hidden="true"> · </span>
+          <Link href="/content-policy" className="text-sky-400">公開・検索掲載の方針</Link>
+          <span aria-hidden="true"> · </span>
+          <Link href="/contact" className="text-sky-400">この問題を報告</Link>
+        </div>
+      ) : null}
       <ProblemDetailInteractions preview={preview} />
       <section className="border-b border-gray-800 px-4 py-5">
         <p className="text-xs font-bold text-muted">
@@ -106,7 +120,7 @@ export function PublicProblemView({
         </div>
       </section>
       <RelatedProblemCards items={related ?? []} />
-      <GoogleAdSlot enabled={hasContent} />
+      <GoogleAdSlot enabled={hasContent && adEligible} />
     </main>
   );
 }

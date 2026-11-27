@@ -31,7 +31,11 @@ export function ProblemDetailInteractions({ preview }: { preview: PublicProblemP
   if (preview.isOfficial) {
     return (
       <section className="border-b border-gray-800 px-4 py-4">
-        <OfficialProblemAnswerBox problemId={preview.id} answerUnit={preview.answerUnit} />
+        <OfficialProblemAnswerBox
+          problemId={preview.id}
+          answerUnit={preview.answerUnit}
+          hints={preview.hints}
+        />
       </section>
     );
   }

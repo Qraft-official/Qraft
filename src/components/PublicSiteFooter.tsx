@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/blog", label: "Qraftコラム" },
+  { href: "/guide", label: "解き方ガイド" },
   { href: "/about", label: "Qraftについて" },
   { href: "/contact", label: "お問い合わせ" },
   { href: "/content-policy", label: "投稿・コンテンツ方針" },

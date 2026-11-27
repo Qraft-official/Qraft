@@ -26,12 +26,20 @@ export default function AboutPage() {
       <h1 className="mt-2 text-2xl font-black text-white">Qraftについて</h1>
       <p className="mt-4 text-sm leading-relaxed text-[#c5cdd6]">{SITE_DESCRIPTION}</p>
 
+      <section className="mt-8 rounded-2xl border border-gray-800 bg-white/[0.025] p-5">
+        <h2 className="text-lg font-black">目的と対象</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          Qraftは、正解だけでなく「どう考えたか」を問題と一緒に楽しむためのサービスです。ひらめき問題や数学・理科の問題を解きたい人、自分の問題を公開したい人、ほかの人の別解から学びたい人を対象にしています。
+        </p>
+      </section>
+
       <section className="mt-8">
         <h2 className="text-lg font-black">できること</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#c5cdd6]">
           <li>数学・物理・化学の学習問題を投稿できます。</li>
           <li>他のユーザーの問題に挑戦できます。</li>
           <li>自分の解法を投稿して共有できます。</li>
+          <li>公式厳選問題とQraftコラムは、未ログインでも閲覧できます。</li>
         </ul>
       </section>
 
@@ -65,12 +73,24 @@ export default function AboutPage() {
           投稿・コンテンツ方針を見る
         </Link>
       </section>
+      <section className="mt-8">
+        <h2 className="text-lg font-black">運営と品質管理</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          公式問題は問題文・ヒント・採点・解説を確認して公開します。ユーザー投稿はSNS内での公開と、検索掲載・広告掲載を分けて判断し、未確認の投稿を自動的に検索や広告の対象にはしません。報告を受けた投稿は内容を確認し、必要に応じて対応します。
+        </p>
+      </section>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <Link
           href="/discover"
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-gray-700 px-5 text-sm font-bold"
         >
           公開問題を見る
+        </Link>
+        <Link
+          href="/guide"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-gray-700 px-5 text-sm font-bold"
+        >
+          初めての方向けガイド
         </Link>
         <Link
           href="/contact"

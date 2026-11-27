@@ -57,7 +57,9 @@ export function isProblemIndexEligibleId(id: string) {
 }
 
 export function isProblemAdEligibleId(id: string) {
-  return isProblemIndexEligibleId(id);
+  // Search review and advertising review are intentionally separate.
+  // User-generated problems stay ad-free even when they are suitable for Search.
+  return isOfficialProblemId(id);
 }
 
 /** Paths guests and crawlers may read without an account. */
@@ -67,6 +69,7 @@ export function isIndexablePublicPath(pathname: string | null | undefined) {
   if (pathname === "/terms" || pathname === "/privacy") return true;
   if (pathname === "/about" || pathname === "/contact") return true;
   if (pathname === "/content-policy") return true;
+  if (pathname === "/guide") return true;
   if (pathname === "/blog" || /^\/blog\/[^/]+$/.test(pathname)) return true;
   const problemMatch = pathname.match(/^\/p\/([^/]+)$/);
   if (problemMatch) return isProblemIndexEligibleId(problemMatch[1]);
@@ -83,7 +86,7 @@ export function isPublicBrowsePath(pathname: string | null | undefined) {
 export function isAdsenseContentPath(pathname: string | null | undefined) {
   if (!pathname) return false;
   const problemMatch = pathname.match(/^\/p\/([^/]+)$/);
-  return Boolean(problemMatch && isProblemIndexEligibleId(problemMatch[1]));
+  return Boolean(problemMatch && isProblemAdEligibleId(problemMatch[1]));
 }
 
 export function isNoIndexPath(pathname: string | null | undefined) {

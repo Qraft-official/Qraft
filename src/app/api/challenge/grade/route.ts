@@ -2,7 +2,7 @@ import { userFromRequest, clip } from "@/lib/api-auth";
 import { adminSupabase } from "@/lib/admin-supabase";
 import { gradeProblemAnswerRecord, type ProblemGradeRecord } from "@/lib/problem-grading";
 import { NextResponse } from "next/server";
-import { gradeOfficialProblem } from "@/lib/official-problem-grading";
+import { getOfficialProblemExplanation, gradeOfficialProblem } from "@/lib/official-problem-grading";
 
 export const runtime = "nodejs";
 
@@ -40,7 +40,14 @@ export async function POST(request: Request) {
   }
 
   const officialGrade = gradeOfficialProblem(problemId, answer);
-  if (officialGrade) return NextResponse.json(officialGrade);
+  if (officialGrade) {
+    return NextResponse.json({
+      ...officialGrade,
+      ...(officialGrade.correct
+        ? { explanation: getOfficialProblemExplanation(problemId) }
+        : {}),
+    });
+  }
 
   const user = await userFromRequest(request);
   if (!user) {

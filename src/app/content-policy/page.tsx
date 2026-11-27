@@ -41,6 +41,16 @@ export default function ContentPolicyPage() {
         <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
           検索掲載を検討する際は、問題として成立しているか、単独のページとして理解できるか、解説や学習上の価値があるか、権利・安全上の懸念がないかを確認します。短い問題や画像問題であることだけを理由に除外しません。
         </p>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          新規投稿は検索掲載・広告掲載の対象外から始まります。検索掲載の対象にした投稿も、内容が大きく編集された場合や、権利・安全上の懸念が生じた場合は再確認し、検索掲載を外すことがあります。
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-black">検索掲載と広告掲載</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          検索掲載と広告掲載は別の基準で判断します。検索エンジンに掲載できる品質の投稿であっても、広告ポリシー上の確認が完了していないユーザー投稿には広告を表示しません。現在、ユーザー投稿の問題詳細は広告対象外です。
+        </p>
       </section>
 
       <section className="mt-8">

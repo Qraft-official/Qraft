@@ -80,21 +80,32 @@ export function PublicProblemView({
           <Link href="/contact" className="text-sky-400">この問題を報告</Link>
         </div>
       ) : null}
-      <ProblemDetailInteractions preview={preview} />
+      <ProblemDetailInteractions
+        preview={preview.isOfficial ? { ...preview, explanation: undefined } : preview}
+      />
       <section className="border-b border-gray-800 px-4 py-5">
         <p className="text-xs font-bold text-muted">
           {hints.length ? "ヒントあり · " : ""}
           {explanation ? "解説あり · " : "解説枠あり · "}
           みんなの解法
         </p>
-        <div className="mt-3">
-          <ProblemStudyBlocks
-            hints={hints}
-            explanation={preview.isSprint ? undefined : explanation}
-            lockSpoilers={preview.isSprint}
-            guest
-          />
-        </div>
+        {preview.isOfficial ? (
+          <div className="mt-3 rounded-2xl border border-gray-800 bg-panel px-4 py-3">
+            <h2 className="text-sm font-black">みんなの解法</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              ログインすると、自分の解法を残したり、ほかの人の考え方を読んだりできます。
+            </p>
+          </div>
+        ) : (
+          <div className="mt-3">
+            <ProblemStudyBlocks
+              hints={hints}
+              explanation={preview.isSprint ? undefined : explanation}
+              lockSpoilers={preview.isSprint}
+              guest
+            />
+          </div>
+        )}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
           {preview.isOfficial ? (
             <Link

@@ -1,6 +1,7 @@
 "use client";
 
 import { SolverAnswerField } from "@/components/AnswerFields";
+import { LatexText } from "@/lib/latex";
 import { useState } from "react";
 
 type Status = "idle" | "correct" | "incorrect";
@@ -8,14 +9,17 @@ type Status = "idle" | "correct" | "incorrect";
 export function OfficialProblemAnswerBox({
   problemId,
   answerUnit,
+  hints,
 }: {
   problemId: string;
   answerUnit?: string;
+  hints?: string[];
 }) {
   const [answer, setAnswer] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [explanation, setExplanation] = useState("");
 
   const submit = async () => {
     const value = answer.trim();
@@ -28,12 +32,17 @@ export function OfficialProblemAnswerBox({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ problemId, answer: value }),
       });
-      const result = (await response.json()) as { correct?: boolean; error?: string };
+      const result = (await response.json()) as {
+        correct?: boolean;
+        error?: string;
+        explanation?: string | null;
+      };
       if (!response.ok) {
         setError(result.error || "採点できませんでした");
         return;
       }
       setStatus(result.correct ? "correct" : "incorrect");
+      setExplanation(result.correct && typeof result.explanation === "string" ? result.explanation : "");
     } catch {
       setError("通信に失敗しました。時間をおいて再度お試しください。");
     } finally {
@@ -56,6 +65,7 @@ export function OfficialProblemAnswerBox({
           setAnswer(value);
           setStatus("idle");
           setError("");
+          setExplanation("");
         }}
         onSubmit={submit}
       />
@@ -79,6 +89,31 @@ export function OfficialProblemAnswerBox({
         {busy ? "採点中…" : "答え合わせ"}
       </button>
       <p className="mt-2 text-xs leading-relaxed text-muted">回答は保存されません。</p>
+      {hints?.length ? (
+        <details className="mt-4 rounded-2xl border border-gray-800 bg-panel px-4 py-3">
+          <summary className="min-h-11 cursor-pointer list-none text-sm font-black">ヒントを見る</summary>
+          <div className="mt-3 space-y-2">
+            {hints.map((hint, index) => (
+              <p key={hint} className="rounded-xl border border-gray-800 px-3 py-2 text-sm leading-relaxed">
+                <span className="mr-2 text-[11px] font-bold text-muted">ヒント{index + 1}</span>
+                {hint}
+              </p>
+            ))}
+          </div>
+        </details>
+      ) : null}
+      {explanation ? (
+        <section className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-4" aria-live="polite">
+          <h2 className="text-sm font-black text-white">解説・考え方</h2>
+          <div className="mt-3 text-sm leading-relaxed text-[#e7e9ea]">
+            <LatexText text={explanation} />
+          </div>
+        </section>
+      ) : (
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          解説は正解後に表示します。正解データや解説は、回答前のページには含めません。
+        </p>
+      )}
     </div>
   );
 }

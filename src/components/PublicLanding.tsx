@@ -25,6 +25,17 @@ export function PublicLanding({
       <OfficialProblemCollection problems={officialProblems} />
 
       <section className="border-b border-gray-800 px-4 py-6">
+        <p className="text-sm font-bold text-aha">初めての方へ</p>
+        <h2 className="mt-1 text-lg font-black">ひらめきは、考え方を変えるところから</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
+          パズルが好きな人、数学の考え方を身につけたい人、自分の問題や別解を共有したい人に向けたサービスです。条件整理・図・場合分け・逆算など、公式問題で試せる基本の考え方をガイドにまとめました。
+        </p>
+        <Link href="/guide" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-aha/50 bg-aha/10 px-5 text-sm font-black text-aha">
+          ひらめき問題の解き方を見る →
+        </Link>
+      </section>
+
+      <section className="border-b border-gray-800 px-4 py-6">
         <h2 className="text-lg font-black">Qraftとは</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#c5cdd6]">
           出題者がオリジナル問題を投稿し、解答者が教えてQrafter!、Challenger、Aha!、毎日21時のPULSEといったモードで挑みます。解けたら結果が見え、他の人の解法を読んで「そういう手があったか」と楽しめます。
@@ -45,6 +56,14 @@ export function PublicLanding({
           <li>
             <span className="font-black text-aha">3. 他人の解法を見る</span>
             <span className="mt-1 block">同じ問題に対する別解やコメントを読み、ひらめきを分け合います。</span>
+          </li>
+          <li>
+            <span className="font-black text-aha">4. 自分の考えを残す</span>
+            <span className="mt-1 block">ログインすると、途中の発想や別解を解法として共有できます。</span>
+          </li>
+          <li>
+            <span className="font-black text-aha">5. 次の一問へ進む</span>
+            <span className="mt-1 block">関連問題やコラムから、同じ考え方を別の条件で試します。</span>
           </li>
         </ol>
         <p className="mt-4 text-sm text-muted">

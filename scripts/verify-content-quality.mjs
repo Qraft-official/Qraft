@@ -14,6 +14,15 @@ import {
 const official = JSON.parse(
   readFileSync(join(process.cwd(), "src/content/official-problems.json"), "utf8"),
 );
+const officialAnswerBox = readFileSync(
+  join(process.cwd(), "src/components/OfficialProblemAnswerBox.tsx"),
+  "utf8",
+);
+const guidePage = readFileSync(join(process.cwd(), "src/app/guide/page.tsx"), "utf8");
+const privacyPolicy = readFileSync(
+  join(process.cwd(), "src/content/qraft_privacy_policy.md"),
+  "utf8",
+);
 
 assert.equal(official.length, 25, "official problem count");
 assert.equal(SEARCH_APPROVED_GENERAL_PROBLEM_IDS.length, 8, "reviewed general problem count");
@@ -27,7 +36,7 @@ for (const problem of official) {
 
 for (const id of SEARCH_APPROVED_GENERAL_PROBLEM_IDS) {
   assert.equal(isProblemIndexEligibleId(id), true, `${id}: reviewed index eligible`);
-  assert.equal(isAdsenseContentPath(`/p/${id}`), true, `${id}: reviewed ad eligible`);
+  assert.equal(isAdsenseContentPath(`/p/${id}`), false, `${id}: reviewed but UGC remains ad-free`);
 }
 
 const unreviewed = "99babfc9-0650-493e-a829-9fe4acb67cf3";
@@ -39,5 +48,11 @@ assert.equal(isPublicBrowsePath(`/p/${unreviewed}`), true, "UGC remains publicly
 assert.equal(isAdsenseContentPath("/"), false, "home feed does not load ads");
 assert.equal(isAdsenseContentPath("/discover"), false, "Discover feed does not load ads");
 assert.equal(isIndexablePublicPath("/content-policy"), true);
+assert.equal(isIndexablePublicPath("/guide"), true);
+assert.doesNotMatch(officialAnswerBox, /correctAnswer|official-problem-answers/, "answers stay server-only");
+assert.match(officialAnswerBox, /result\.correct.*result\.explanation/s, "explanation requires a correct grade");
+assert.ok(guidePage.length > 5000, "beginner guide has substantial original content");
+assert.match(guidePage, /\/p\/three-people-truth-liar/);
+assert.match(privacyPolicy, /Google AdSense/);
 
-console.log("content quality: 25 official + 8 reviewed UGC index/ad eligible; unreviewed UGC readable but noindex/ad-free");
+console.log("content quality: 25 official ad eligible; 8 reviewed UGC indexable but ad-free; unreviewed UGC readable but noindex/ad-free");

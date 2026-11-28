@@ -21,7 +21,7 @@ const approvedGeneral = [
 ];
 const unreviewed = "99babfc9-0650-493e-a829-9fe4acb67cf3";
 const adScript = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
-const adsenseAccount = "ca-pub-3606701928621609";
+const adsenseAccount = "ca-pub-1804026633079945";
 const internalLinks = new Set();
 const localAssets = new Set();
 
@@ -184,7 +184,7 @@ assert.match(robots, /Sitemap: https:\/\/qrafters\.jp\/sitemap\.xml/);
 const adsResponse = await get("/ads.txt");
 assert.equal(adsResponse.status, 200);
 assert.match(adsResponse.headers.get("content-type") || "", /text\/plain/);
-assert.match(await adsResponse.text(), /google\.com, pub-3606701928621609, DIRECT, f08c47fec0942fa0/);
+assert.match(await adsResponse.text(), /google\.com, pub-1804026633079945, DIRECT, f08c47fec0942fa0/);
 
 const searchConsoleResponse = await get("/googlef41e884c2b791b92.html");
 assert.equal(searchConsoleResponse.status, 200);

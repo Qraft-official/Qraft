@@ -1,13 +1,10 @@
 import { isAdsenseContentPath } from "@/lib/public-routes";
 
-export const ADSENSE_CLIENT_ID = (
-  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3606701928621609"
-).trim();
+/** Public publisher ID for the current site owner. Keep account changes explicit in source. */
+export const ADSENSE_CLIENT_ID = "ca-pub-1804026633079945";
 
-/** In-feed display unit from AdSense (do not invent other slot IDs). */
-export const ADSENSE_INFEED_SLOT = (
-  process.env.NEXT_PUBLIC_ADSENSE_INFEED_SLOT || "6015910248"
-).trim();
+/** In-feed units are account-specific. Leave disabled until the new account supplies a slot ID. */
+export const ADSENSE_INFEED_SLOT = "";
 export const ADSENSE_INFEED_FORMAT = "fluid";
 export const ADSENSE_INFEED_LAYOUT_KEY = "-h6-3+1f-3d+2z";
 /** Insert one Google in-feed unit after every N posts. Never before the first post. */

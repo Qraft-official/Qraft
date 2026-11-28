@@ -107,7 +107,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## AdSense・sample・コンテンツの信頼性
 
 - ユーザー申告ではAdSense審査中で、過去に「有用性の低いコンテンツ」で不承認。審査状況は作業時に必要に応じて確認する。
-- publisherは `ca-pub-3606701928621609`。`public/ads.txt` は `google.com, pub-3606701928621609, DIRECT, f08c47fec0942fa0`。関連処理は `src/lib/adsense.ts` と広告コンポーネントを確認する。
+- publisherは `ca-pub-1804026633079945`。`public/ads.txt` は `google.com, pub-1804026633079945, DIRECT, f08c47fec0942fa0`。関連処理は `src/lib/adsense.ts` と広告コンポーネントを確認する。
 - 審査対策として薄いAI解説の大量投入、偽ユーザー・偽解法・偽コメント・偽いいね・偽閲覧数、SEO目的の無意味な長文やキーワード水増しは禁止。学習価値とSNS価値を高める。
 - 公開用sample問題・sampleユーザーの `is_sample` 等の識別を維持し、本物のユーザーに見せかけない。偽エンゲージメントは禁止。`src/lib/sample-account.ts`、`SampleAccountMark.tsx` を確認する。
 

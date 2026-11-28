@@ -305,7 +305,7 @@ type ProfileRowLike = { id: string; name: string; handle: string | null; is_samp
 export async function searchProfiles(query: string) {
   const q = query.trim().replace(/[%_,]/g, "").slice(0, 40);
   if (!q) return { profiles: [] as ProfileRowLike[], error: null as string | null };
-  let res = await supabase
+  const res = await supabase
     .from("profiles")
     .select("id, name, handle, is_sample")
     .or(`name.ilike.%${q}%,handle.ilike.%${q}%`)

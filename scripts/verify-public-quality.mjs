@@ -21,6 +21,9 @@ const approvedGeneral = [
 ];
 const unreviewed = "99babfc9-0650-493e-a829-9fe4acb67cf3";
 const adScript = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+const adsenseAccount = "ca-pub-3606701928621609";
+const internalLinks = new Set();
+const localAssets = new Set();
 
 async function get(path, init) {
   return fetch(`${base}${path}`, { redirect: "manual", ...init });
@@ -33,6 +36,13 @@ for (const path of ["/", "/discover", "/guide", "/blog", "/about", "/contact", "
   assert.doesNotMatch(html, new RegExp(adScript.replaceAll(".", "\\.")), `${path}: ad-free`);
   assert.match(html, /<meta name="robots" content="index, follow"/i, `${path}: indexable`);
 }
+
+const home = await (await get("/")).text();
+assert.match(home, new RegExp(`<meta name="google-adsense-account" content="${adsenseAccount}"`));
+
+const terms = await (await get("/terms")).text();
+assert.match(terms, /法令に従い管轄権を有する裁判所/);
+assert.doesNotMatch(terms, /管轄裁判所を記入|[\[［][^\]］]*記入[^\]］]*[\]］]/);
 
 const guide = await (await get("/guide")).text();
 assert.match(guide, /ひらめき問題の解き方ガイド/);
@@ -47,6 +57,7 @@ for (const problem of official) {
   assert.doesNotMatch(html, /correct_answer|correctAnswer/, `${problem.id}: answer field absent`);
   assert.match(html, /rel="canonical"/i, `${problem.id}: canonical`);
   assert.match(html, /LearningResource/, `${problem.id}: structured data`);
+  assert.match(html, new RegExp(adScript.replaceAll(".", "\\.")), `${problem.id}: ad script eligible`);
 }
 
 for (const id of approvedGeneral) {
@@ -94,6 +105,34 @@ assert.equal(typeof correctPayload.explanation, "string");
 assert.ok(correctPayload.explanation.length > 40);
 assert.equal("correctAnswer" in correctPayload, false, "correct response still has no answer field");
 
+const reveal = await get("/api/official-problems/explanation", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ problemId: official[0].id }),
+});
+assert.equal(reveal.status, 200);
+const revealPayload = await reveal.json();
+assert.equal(typeof revealPayload.explanation, "string");
+assert.ok(revealPayload.explanation.length > 40);
+assert.deepEqual(Object.keys(revealPayload), ["explanation"], "reveal returns explanation only");
+
+const missingReveal = await get("/api/official-problems/explanation", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ problemId: "not-an-official-problem" }),
+});
+assert.equal(missingReveal.status, 404);
+
+const revealRouteSource = readFileSync(
+  join(process.cwd(), "src/app/api/official-problems/explanation/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(
+  revealRouteSource,
+  /adminSupabase|userFromRequest|\.from\(|insert|update|upsert/i,
+  "reveal endpoint has no persistence path",
+);
+
 const sitemapResponse = await get("/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") || "", /xml/);
@@ -105,6 +144,36 @@ assert.equal(locations.filter((url) => /\/blog\//.test(url)).length, 15, "blog a
 assert.equal(locations.filter((url) => /\/p\//.test(url)).length, 33, "problem URLs");
 assert.equal(locations.filter((url) => /\/p\/[0-9a-f-]{36}$/.test(url)).length, 8, "reviewed UGC URLs");
 
+for (const location of locations) {
+  const url = new URL(location);
+  const response = await get(`${url.pathname}${url.search}`);
+  assert.equal(response.status, 200, `${url.pathname}: sitemap URL status`);
+  const contentType = response.headers.get("content-type") || "";
+  if (!/text\/html/i.test(contentType)) continue;
+  const html = await response.text();
+  assert.ok(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().length > 120, `${url.pathname}: body text`);
+  assert.match(html, /rel="canonical"/i, `${url.pathname}: canonical`);
+  assert.doesNotMatch(html, /Lorem ipsum|管轄裁判所を記入|[\[［][^\]］]*記入[^\]］]*[\]］]/i, `${url.pathname}: placeholder`);
+  for (const match of html.matchAll(/\shref="([^"]+)"/gi)) {
+    const href = match[1].replaceAll("&amp;", "&");
+    if (href.startsWith("/") && !href.startsWith("//")) internalLinks.add(href);
+  }
+  for (const match of html.matchAll(/\ssrc="([^"]+)"/gi)) {
+    const src = match[1].replaceAll("&amp;", "&");
+    if (src.startsWith("/") && !src.startsWith("//")) localAssets.add(src);
+  }
+}
+
+for (const href of internalLinks) {
+  const response = await get(href);
+  assert.ok(response.status >= 200 && response.status < 400, `${href}: internal link status ${response.status}`);
+}
+
+for (const src of localAssets) {
+  const response = await get(src);
+  assert.ok(response.status >= 200 && response.status < 400, `${src}: asset status ${response.status}`);
+}
+
 const robotsResponse = await get("/robots.txt");
 assert.equal(robotsResponse.status, 200);
 assert.match(robotsResponse.headers.get("content-type") || "", /text\/plain/);
@@ -112,4 +181,13 @@ const robots = await robotsResponse.text();
 assert.match(robots, /Allow: \/p\//);
 assert.match(robots, /Sitemap: https:\/\/qrafters\.jp\/sitemap\.xml/);
 
-console.log("public quality: routes, noindex, ad gates, grading disclosure, sitemap, robots, and 404: ok");
+const adsResponse = await get("/ads.txt");
+assert.equal(adsResponse.status, 200);
+assert.match(adsResponse.headers.get("content-type") || "", /text\/plain/);
+assert.match(await adsResponse.text(), /google\.com, pub-3606701928621609, DIRECT, f08c47fec0942fa0/);
+
+const searchConsoleResponse = await get("/googlef41e884c2b791b92.html");
+assert.equal(searchConsoleResponse.status, 200);
+assert.match(await searchConsoleResponse.text(), /google-site-verification: googlef41e884c2b791b92\.html/);
+
+console.log("public quality: all sitemap URLs, noindex, ad gates, safe explanation reveal, verification, robots, and 404: ok");

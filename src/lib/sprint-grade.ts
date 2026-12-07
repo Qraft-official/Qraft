@@ -27,7 +27,6 @@ export function parseAcceptedAnswers(value: unknown): string[] {
 
 export function normalizeSprintAnswer(raw: string): string {
   let s = (raw ?? "").normalize("NFKC").trim();
-  s = s.replace(/[，,]/g, "");
   s = s.replace(/^[「『"'“]+/, "").replace(/[」』"'”]+$/, "");
   s = s.replace(/^(答え(は)?|解答(は)?|正解(は)?|answer\s*(is|=|:)?)\s*/i, "");
   s = s.replace(/^[=\s：:]+/, "");

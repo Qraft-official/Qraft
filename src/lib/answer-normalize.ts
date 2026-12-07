@@ -28,7 +28,8 @@ export function sanitizeAnswerUnit(raw: string | null | undefined): string | nul
 export function normalizeAnswerLiteral(raw: string): string {
   let s = (raw ?? "").normalize("NFKC").trim();
   s = s.replace(/[\s\u00a0\u3000]+/g, "");
-  s = s.replace(/,/g, "");
+  // A comma may separate answers. Only strip it in a grouped numeral.
+  if (/^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:[^\d,./]+)?$/u.test(s)) s = s.replace(/,/g, "");
   s = s.toLowerCase();
   return s;
 }

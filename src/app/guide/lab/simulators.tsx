@@ -18,27 +18,27 @@ export function Routes() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-3">
-        <label>? <select value={rows} className={control} onChange={(event) => { setRows(Number(event.target.value)); setBlocks([]); }}>
+        <label>行 <select value={rows} className={control} onChange={(event) => { setRows(Number(event.target.value)); setBlocks([]); }}>
           {[2, 3, 4, 5].map((size) => <option key={size}>{size}</option>)}
         </select></label>
-        <label>? <select value={cols} className={control} onChange={(event) => { setCols(Number(event.target.value)); setBlocks([]); }}>
+        <label>列 <select value={cols} className={control} onChange={(event) => { setCols(Number(event.target.value)); setBlocks([]); }}>
           {[2, 3, 4, 5].map((size) => <option key={size}>{size}</option>)}
         </select></label>
       </div>
       <div className="grid max-w-xs gap-1" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {counts.map((count, i) => {
           if (i === 0 || i === counts.length - 1) {
-            return <span key={i} className="grid min-h-11 place-items-center rounded-lg border border-aha text-aha">{i === 0 ? "?" : "?"}</span>;
+            return <span key={i} className="grid min-h-11 place-items-center rounded-lg border border-aha text-aha">{i === 0 ? "始" : "終"}</span>;
           }
           const blocked = blocks.includes(i);
           return <button key={i} type="button" className={control} aria-pressed={blocked}
-            aria-label={`${Math.floor(i / cols) + 1}?${i % cols + 1}??${count}????????????`}
+            aria-label={`${Math.floor(i / cols) + 1}行${i % cols + 1}列、${count}通り、通行止めを切り替え`}
             onClick={() => setBlocks((current) => blocked ? current.filter((cell) => cell !== i) : [...current, i])}>
-            {blocked ? "?" : count}
+            {blocked ? "×" : count}
           </button>;
         })}
       </div>
-      <p role="status">??????????? {counts.at(-1)} ??</p>
+      <p role="status">ゴールに着く最短経路は {counts.at(-1)} 通り</p>
     </div>
   );
 }
@@ -50,18 +50,18 @@ export function Triangle() {
   const top = 110 - height * 14;
   return (
     <div className="space-y-3">
-      <svg viewBox="0 0 200 125" className="w-full max-w-xs" role="img" aria-label={`??8???${height}????`}>
+      <svg viewBox="0 0 200 125" className="w-full max-w-xs" role="img" aria-label={`底辺8、高さ${height}の三角形`}>
         <line x1="18" x2="182" y1="110" y2="110" stroke="currentColor" opacity=".45" />
         <polygon points={`48,110 160,110 ${apex},${top}`} fill="currentColor" fillOpacity=".12" stroke="currentColor" className="text-aha" />
         <line x1={apex} x2={apex} y1={top} y2="110" stroke="currentColor" strokeDasharray="4 3" />
       </svg>
-      <label className="flex flex-col gap-2">?????? {x}
+      <label className="flex flex-col gap-2">頂点の横位置 {x}
         <input type="range" min="0" max="12" value={x} onChange={(event) => setX(Number(event.target.value))} />
       </label>
-      <label className="flex flex-col gap-2">?? {height}
+      <label className="flex flex-col gap-2">高さ {height}
         <input type="range" min="1" max="7" value={height} onChange={(event) => setHeight(Number(event.target.value))} />
       </label>
-      <p role="status">??? 8 ? {height} ? 2 ? {4 * height}</p>
+      <p role="status">面積は 8 × {height} ÷ 2 ＝ {4 * height}</p>
     </div>
   );
 }
@@ -86,19 +86,19 @@ export function Probability() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        {[10, 100].map((batch) => <button className={control} key={batch} type="button" onClick={() => toss(batch)}>{batch}????</button>)}
-        <button className={control} type="button" onClick={() => setCounts([0, 0, 0])}>????</button>
+        {[10, 100].map((batch) => <button className={control} key={batch} type="button" onClick={() => toss(batch)}>{batch}回投げる</button>)}
+        <button className={control} type="button" onClick={() => setCounts([0, 0, 0])}>リセット</button>
       </div>
       <ul className="space-y-2">
         {counts.map((count, heads) => (
           <li key={heads} className="flex flex-wrap items-center gap-2">
-            <span className="w-14">?{heads}?</span>
-            <progress className="w-24 accent-aha" aria-label={`?${heads}????`} max={total || 1} value={count} />
-            <span>{count}?</span>
+            <span className="w-14">表{heads}枚</span>
+            <progress className="w-24 accent-aha" aria-label={`表${heads}枚の割合`} max={total || 1} value={count} />
+            <span>{count}回</span>
           </li>
         ))}
       </ul>
-      <p role="status">{total ? `${total}?????1?? ${(100 * counts[1] / total).toFixed(1)}%????50%?` : "?????????????????"}</p>
+      <p role="status">{total ? `${total}回中、表が1枚は ${(100 * counts[1] / total).toFixed(1)}%（理論値50%）` : "ボタンを押して実験を始めましょう。"}</p>
     </div>
   );
 }

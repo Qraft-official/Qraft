@@ -64,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    { url: `${CANONICAL_ORIGIN}/guide/lab` },
     ...problems.map((p) => ({
       url: `${CANONICAL_ORIGIN}/p/${p.id}`,
       lastModified: p.createdAt ? new Date(p.createdAt) : lastMod,

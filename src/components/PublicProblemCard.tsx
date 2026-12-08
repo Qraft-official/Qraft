@@ -31,11 +31,14 @@ export function PublicProblemCard({
   preview,
   href,
   compact = false,
+  heading = "h2",
 }: {
   preview: PublicProblemPreview;
   href?: string;
   compact?: boolean;
+  heading?: "h1" | "h2";
 }) {
+  const Heading = heading;
   const title = preview.title.trim() || "問題";
   const body = compact ? clampPublicBody(preview.body) : preview.body.trim();
 
@@ -72,7 +75,7 @@ export function PublicProblemCard({
           ) : null}
         </p>
       )}
-      <h2 className="mt-2 max-w-full break-words text-base font-black text-white">{title}</h2>
+      <Heading className="mt-2 max-w-full break-words text-base font-black text-white">{title}</Heading>
       {body ? (
         <div className="mt-2 min-w-0 max-w-full overflow-x-hidden text-sm leading-relaxed text-[#e7e9ea]">
           <LatexText text={body} />

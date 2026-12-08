@@ -128,6 +128,9 @@ export default function GuidePage() {
           <Link href="/#curated" className="inline-flex min-h-11 items-center justify-center rounded-full bg-aha px-5 text-sm font-black text-black">
             Qraft厳選問題を選ぶ
           </Link>
+          <Link href="/guide/lab" className="inline-flex min-h-11 items-center rounded-full border border-aha/50 px-5 text-sm font-bold text-aha">
+            ????????
+          </Link>
           <Link href="/blog" className="inline-flex min-h-11 items-center justify-center rounded-full border border-gray-700 px-5 text-sm font-bold">
             Qraftコラムを読む
           </Link>

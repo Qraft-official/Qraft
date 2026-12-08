@@ -29,7 +29,7 @@ async function get(path, init) {
   return fetch(`${base}${path}`, { redirect: "manual", ...init });
 }
 
-for (const path of ["/", "/discover", "/guide", "/blog", "/about", "/contact", "/content-policy", "/privacy", "/terms"]) {
+for (const path of ["/", "/discover", "/guide", "/guide/lab", "/blog", "/about", "/contact", "/content-policy", "/privacy", "/terms"]) {
   const response = await get(path);
   assert.equal(response.status, 200, `${path}: status`);
   const html = await response.text();
@@ -138,7 +138,7 @@ assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") || "", /xml/);
 const sitemap = await sitemapResponse.text();
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-assert.equal(locations.length, 57, "sitemap total");
+assert.equal(locations.length, 58, "sitemap total");
 assert.ok(locations.includes("https://qrafters.jp/guide"));
 assert.equal(locations.filter((url) => /\/blog\//.test(url)).length, 15, "blog article URLs");
 assert.equal(locations.filter((url) => /\/p\//.test(url)).length, 33, "problem URLs");

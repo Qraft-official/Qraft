@@ -58,7 +58,7 @@ export function PublicProblemView({
   return (
     <main className="min-w-0 max-w-full overflow-x-hidden pb-10">
       {indexEligible ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       ) : null}
       <div className="border-b border-gray-800 px-4 py-4">
         <Link href="/discover" className="text-sm font-bold text-muted">
@@ -70,7 +70,7 @@ export function PublicProblemView({
             : "まず自分で考えてから、ヒント・解説・他の人の解法へ進む学習ページです。答えは最初から開きません。"}
         </p>
       </div>
-      <PublicProblemCard preview={preview} />
+      <PublicProblemCard preview={preview} heading="h1" />
       {!preview.isOfficial ? (
         <div className="border-b border-gray-800 px-4 py-3 text-xs leading-relaxed text-muted">
           <span>Qraftユーザー投稿</span>

@@ -69,7 +69,7 @@ export function isIndexablePublicPath(pathname: string | null | undefined) {
   if (pathname === "/terms" || pathname === "/privacy") return true;
   if (pathname === "/about" || pathname === "/contact") return true;
   if (pathname === "/content-policy") return true;
-  if (pathname === "/guide") return true;
+  if (pathname === "/guide" || pathname === "/guide/lab") return true;
   if (pathname === "/blog" || /^\/blog\/[^/]+$/.test(pathname)) return true;
   const problemMatch = pathname.match(/^\/p\/([^/]+)$/);
   if (problemMatch) return isProblemIndexEligibleId(problemMatch[1]);

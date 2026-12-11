@@ -163,5 +163,95 @@
       "9 - 3 = 6"
     ],
     "answerUnit": null
+  },
+  {
+    "id": "two-stage-delivery",
+    "correctAnswer": "10",
+    "acceptedAnswers": [],
+    "answerUnit": "\u5206"
+  },
+  {
+    "id": "workshop-four-slots",
+    "correctAnswer": "3",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "two-stamps-given-blue",
+    "correctAnswer": "1/4",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "river-garden-gate",
+    "correctAnswer": "50",
+    "acceptedAnswers": [],
+    "answerUnit": "m\u00b2"
+  },
+  {
+    "id": "courtyard-diagonal-banner",
+    "correctAnswer": "12",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "cabinet-delivery-code",
+    "correctAnswer": "563",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "charging-break-order",
+    "correctAnswer": "2",
+    "acceptedAnswers": [],
+    "answerUnit": "\u901a\u308a"
+  },
+  {
+    "id": "four-panel-toggle",
+    "correctAnswer": "2",
+    "acceptedAnswers": [],
+    "answerUnit": "\u56de"
+  },
+  {
+    "id": "library-bell-overlap",
+    "correctAnswer": "3",
+    "acceptedAnswers": [],
+    "answerUnit": "\u56de"
+  },
+  {
+    "id": "coin-stop-at-head",
+    "correctAnswer": "7/4",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "exhibit-adjacent-colors",
+    "correctAnswer": "6",
+    "acceptedAnswers": [],
+    "answerUnit": "\u901a\u308a"
+  },
+  {
+    "id": "repair-ribbons",
+    "correctAnswer": "3",
+    "acceptedAnswers": [],
+    "answerUnit": "\u5dfb"
+  },
+  {
+    "id": "workshop-output-recurrence",
+    "correctAnswer": "28",
+    "acceptedAnswers": [],
+    "answerUnit": "\u500b"
+  },
+  {
+    "id": "sample-box-interview",
+    "correctAnswer": "A",
+    "acceptedAnswers": [],
+    "answerUnit": null
+  },
+  {
+    "id": "dice-return-token",
+    "correctAnswer": "1/6",
+    "acceptedAnswers": [],
+    "answerUnit": null
   }
 ]

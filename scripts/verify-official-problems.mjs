@@ -14,9 +14,9 @@ const choose = (n, k) => {
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const lcm = (a, b) => (a * b) / gcd(a, b);
 
-assert.equal(problems.length, 25, "official problem count");
-assert.equal(new Set(problems.map((problem) => problem.id)).size, 25, "unique slugs");
-assert.equal(answers.length, 25, "official answer count");
+assert.equal(problems.length, 40, "official problem count");
+assert.equal(new Set(problems.map((problem) => problem.id)).size, 40, "unique slugs");
+assert.equal(answers.length, 40, "official answer count");
 for (const problem of problems) {
   assert.match(problem.sourceId, /^P\d{2}$/);
   assert.ok(problem.title && problem.body && problem.hint && problem.explanation);
@@ -66,14 +66,82 @@ const computed = new Map([
   ["make-twenty-four-four-cards", String(6 / (1 - 3 / 4))],
   ["move-one-matchstick-equation", 9 - 3 === 6 ? "9-3=6" : "invalid"],
 ]);
+const range = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
+function permutations(items) {
+  if (!items.length) return [[]];
+  return items.flatMap((item, i) => permutations(items.filter((_, j) => i !== j)).map((rest) => [item, ...rest]));
+}
+const graph = { S: [["A", 2], ["B", 5]], A: [["C", 7], ["T", 12]], B: [["C", 1]], C: [["T", 4]] };
+function routeTimes(node) {
+  return node === "T" ? [0] : graph[node].flatMap(([next, cost]) => routeTimes(next).map((time) => cost + time));
+}
+const workshop = permutations(["cloth", "paper", "wood", "clay"]).filter((order) =>
+  order.indexOf("paper") === order.indexOf("cloth") + 1 &&
+  order.indexOf("clay") < order.indexOf("wood") && order[1] !== "wood" && order[0] !== "cloth");
+assert.equal(workshop.length, 1);
+
+const stamps = ["b", "b", "b", "w", "w", "r"];
+const bluePairs = stamps.flatMap((a, i) => stamps.slice(i + 1).map((b) => [a, b])).filter((pair) => pair.includes("b"));
+const gardens = range(1, 9).flatMap((d) => range(2, 18).filter((w) => 2 * d + w - 2 <= 18).map((w) => w * d));
+// Same diagonal gives the two larger triangles bases of 10 and 6 with identical altitude.
+const difference = 10 * 6 / 2 - 6 * 6 / 2;
+const codes = range(100, 999).filter((n) => {
+  const [a, b, c] = String(n).split("").map(Number);
+  return n % 9 === a && b === a + 1 && a + b + c === 14 && c !== 0 && c !== a && c !== b;
+});
+assert.equal(codes.length, 1);
+const schedules = range(0, 15).map((i) => [3, 2, 1, 0].map((shift) => i & (1 << shift) ? 1 : -1))
+  .filter((items) => items.reduce((a, b) => a + b) === 0 &&
+    items.every((_, i) => items.slice(0, i + 1).reduce((a, b) => a + b) >= 0));
+const lamps = [12, 3, 10, 5];
+const toggleCounts = range(0, 15).flatMap((mask) => {
+  const moves = lamps.filter((_, i) => mask & (1 << i));
+  return moves.reduce((state, move) => state ^ move, 0) === 9 ? [moves.length] : [];
+});
+const bells = range(0, 90).filter((t) => t % 18 === 0 && t >= 6 && (t - 6) % 12 === 0);
+const trials = range(0, 7).map((bits) => bits & 4 ? 1 : bits & 2 ? 2 : 3);
+const colors = range(0, 2).flatMap((b) => range(0, 2).flatMap((c) => range(0, 2)
+  .filter((d) => b > 0 && d > 0 && b !== c && c !== d)));
+function fits(pieces, rolls) {
+  if (!pieces.length) return true;
+  const [piece, ...rest] = pieces;
+  return rolls.some((space, i) => space >= piece &&
+    fits(rest, rolls.map((r, j) => j === i ? r - piece : r)));
+}
+const rollCount = range(1, 7).find((count) => fits([5, 5, 5, 3, 3, 3, 3], Array(count).fill(11)));
+const counts = [3, 4];
+while (counts.length < 6) counts.push(counts.at(-1) + counts.at(-2));
+const boxes = ["A", "B", "C"].filter((box) =>
+  [box === "B", box !== "B", box !== "A"].filter(Boolean).length === 1);
+assert.equal(boxes.length, 1);
+const ties = range(1, 6).flatMap((red) => range(1, 6).filter((blue) => red === (blue % 2 ? blue : blue / 2)));
+const fraction = (a, b) => [a / gcd(a, b), b / gcd(a, b)].join("/");
+for (const [id, value] of Object.entries({
+  "two-stage-delivery": Math.min(...routeTimes("S")),
+  "workshop-four-slots": workshop[0].indexOf("paper") + 1,
+  "two-stamps-given-blue": fraction(bluePairs.filter(([a, b]) => a === b).length, bluePairs.length),
+  "river-garden-gate": Math.max(...gardens),
+  "courtyard-diagonal-banner": difference,
+  "cabinet-delivery-code": codes[0],
+  "charging-break-order": schedules.length,
+  "four-panel-toggle": Math.min(...toggleCounts),
+  "library-bell-overlap": bells.length,
+  "coin-stop-at-head": fraction(trials.reduce((a, b) => a + b), trials.length),
+  "exhibit-adjacent-colors": colors.length,
+  "repair-ribbons": rollCount,
+  "workshop-output-recurrence": counts.at(-1) - 1,
+  "sample-box-interview": boxes[0],
+  "dice-return-token": fraction(ties.length, 36),
+})) computed.set(id, String(value));
+
 for (const problem of problems) {
   assert.equal(answersById.get(problem.id)?.correctAnswer, computed.get(problem.id), `${problem.sourceId} answer`);
 }
 
 const imageProblems = problems.filter((problem) => problem.image);
-assert.equal(imageProblems.length, 14, "image problem count");
+assert.equal(imageProblems.length, 16, "image problem count");
 const assetNames = readdirSync(join(root, "public/official-problems")).filter((name) => name.endsWith(".svg"));
-assert.equal(assetNames.length, 14, "SVG asset count");
+assert.equal(assetNames.length, 16, "SVG asset count");
 for (const problem of imageProblems) {
   const file = join(root, "public", problem.image.replace(/^\//, ""));
   const svg = readFileSync(file, "utf8");

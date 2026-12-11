@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <title>中継地点のある配達</title>
+  <desc>SからAへ2、Bへ5、AからCへ7、Tへ12、BからCへ1、CからTへ4分。矢印の向きだけに進める。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5b4fc"/></marker></defs>
+  <rect width="400" height="220" rx="18" fill="#0b1220"/>
+  <g fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M48 106L110 62"/><path d="M48 126L110 166"/><path d="M148 60L231 105"/>
+    <path d="M148 167L231 123"/><path d="M148 47Q295 2 346 101"/><path d="M273 115H336"/>
+  </g>
+  <g fill="#e2e8f0" font-family="sans-serif" font-size="17" text-anchor="middle">
+    <text x="77" y="74">2</text><text x="72" y="162">5</text><text x="190" y="75">7</text>
+    <text x="193" y="163">1</text><text x="264" y="32">12</text><text x="304" y="104">4</text>
+  </g>
+  <g fill="#1e293b" stroke="#cbd5e1"><circle cx="33" cy="116" r="17"/><circle cx="129" cy="50" r="17"/><circle cx="129" cy="176" r="17"/><circle cx="252" cy="115" r="17"/><circle cx="358" cy="115" r="17"/></g>
+  <g fill="white" font-family="sans-serif" font-size="17" text-anchor="middle">
+    <text x="33" y="122">S</text><text x="129" y="56">A</text><text x="129" y="182">B</text><text x="252" y="121">C</text><text x="358" y="121">T</text>
+  </g>
+</svg>

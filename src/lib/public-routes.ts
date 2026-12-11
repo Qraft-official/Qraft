@@ -24,6 +24,21 @@ const OFFICIAL_PROBLEM_IDS = [
   "odd-cycle-two-coloring",
   "make-twenty-four-four-cards",
   "move-one-matchstick-equation",
+  "two-stage-delivery",
+  "workshop-four-slots",
+  "two-stamps-given-blue",
+  "river-garden-gate",
+  "courtyard-diagonal-banner",
+  "cabinet-delivery-code",
+  "charging-break-order",
+  "four-panel-toggle",
+  "library-bell-overlap",
+  "coin-stop-at-head",
+  "exhibit-adjacent-colors",
+  "repair-ribbons",
+  "workshop-output-recurrence",
+  "sample-box-interview",
+  "dice-return-token",
 ] as const;
 
 /**

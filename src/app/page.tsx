@@ -1,6 +1,7 @@
 import { HomeGate } from "@/components/HomeGate";
 import { PublicLanding } from "@/components/PublicLanding";
 import { CANONICAL_ORIGIN, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/constants";
+import { isHomeRecommendationCandidate } from "@/lib/home-recommendations";
 import { fetchOfficialProblemPreviews, fetchPublicProblemPreviews, PUBLIC_HOME_LIMIT } from "@/lib/public-catalog";
 import type { Metadata } from "next";
 
@@ -70,7 +71,7 @@ const homeStructuredData = {
 export default async function HomePage() {
   const [officialProblems, problems] = await Promise.all([
     fetchOfficialProblemPreviews(),
-    fetchPublicProblemPreviews(PUBLIC_HOME_LIMIT),
+    fetchPublicProblemPreviews(PUBLIC_HOME_LIMIT * 2),
   ]);
   return (
     <>
@@ -81,7 +82,7 @@ export default async function HomePage() {
         }}
       />
       <HomeGate>
-        <PublicLanding officialProblems={officialProblems} problems={problems} />
+        <PublicLanding officialProblems={officialProblems} problems={problems.filter(isHomeRecommendationCandidate).slice(0, PUBLIC_HOME_LIMIT)} />
       </HomeGate>
     </>
   );

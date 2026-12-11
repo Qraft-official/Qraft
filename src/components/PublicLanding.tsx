@@ -20,6 +20,9 @@ export function PublicLanding({
         <p className="mt-4 text-[15px] leading-relaxed text-[#c5cdd6]">
           Qraft（クラフト）は、ひらめき問題や論理クイズに挑戦し、解法を共有して競い合える問題SNSです。公開問題やQraft公式厳選問題は、ログインなしでも挑戦できます。
         </p>
+        <Link href="/guide/lab" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-aha/50 px-4 text-sm font-bold text-aha">
+          数学の実験を試す
+        </Link>
       </section>
 
       <OfficialProblemCollection problems={officialProblems} />
@@ -83,7 +86,7 @@ export function PublicLanding({
 
       <section className="px-4 pt-6">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="text-lg font-black">みんなの公開問題</h2>
+          <h2 className="text-lg font-black">公開問題のおすすめ</h2>
           <Link href="/discover" className="text-sm font-bold text-sky-400">
             Discoverへ
           </Link>
@@ -95,7 +98,7 @@ export function PublicLanding({
 
       {problems.length === 0 ? (
         <p className="px-4 py-8 text-sm text-muted">
-          いま表示できる公開問題がありません。ログインすると、権限のある問題を閲覧できます。
+          いまトップに表示できるおすすめ問題がありません。ほかの公開投稿はDiscoverから探せます。
         </p>
       ) : (
         <PublicProblemFeed problems={problems} compact />

@@ -11,6 +11,8 @@ import {
   isPublicBrowsePath,
 } from "../src/lib/public-routes.ts";
 
+import { isHomeRecommendationCandidate } from "../src/lib/home-recommendations.ts";
+
 const official = JSON.parse(
   readFileSync(join(process.cwd(), "src/content/official-problems.json"), "utf8"),
 );
@@ -38,6 +40,14 @@ for (const id of SEARCH_APPROVED_GENERAL_PROBLEM_IDS) {
   assert.equal(isProblemIndexEligibleId(id), true, `${id}: reviewed index eligible`);
   assert.equal(isAdsenseContentPath(`/p/${id}`), false, `${id}: reviewed but UGC remains ad-free`);
 }
+
+const candidate = { title: "問題", body: "21", isSprint: false };
+assert.equal(isHomeRecommendationCandidate(candidate), false);
+assert.equal(isHomeRecommendationCandidate({ ...candidate, body: "整数\n\n＋１", topic: "整数" }), false);
+assert.equal(isHomeRecommendationCandidate({ ...candidate, body: "3x=9。xは？" }), true);
+assert.equal(isHomeRecommendationCandidate({ ...candidate, title: "次の数は素数か", body: "21" }), true);
+assert.equal(isHomeRecommendationCandidate({ ...candidate, photo: "/figure.svg" }), true);
+assert.equal(isHomeRecommendationCandidate({ ...candidate, body: "", isSprint: true }), false);
 
 const unreviewed = "99babfc9-0650-493e-a829-9fe4acb67cf3";
 assert.equal(isProblemIndexEligibleId(unreviewed), false);

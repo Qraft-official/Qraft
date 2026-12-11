@@ -37,6 +37,15 @@ for (const path of ["/", "/discover", "/guide", "/guide/lab", "/blog", "/about",
   assert.match(html, /<meta name="robots" content="index, follow"/i, `${path}: indexable`);
 }
 
+for (const path of ["/problem-sets", "/sprint", "/sprint/archive", "/sprint/stats"]) {
+  const response = await get(path);
+  assert.equal(response.status, 200, path);
+  assert.match(response.headers.get("x-robots-tag") || "", /^noindex, nofollow$/i, path);
+  const html = await response.text();
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/i, path);
+  assert.doesNotMatch(html, /rel="canonical"/i, path);
+}
+
 const home = await (await get("/")).text();
 assert.match(home, new RegExp(`<meta name="google-adsense-account" content="${adsenseAccount}"`));
 

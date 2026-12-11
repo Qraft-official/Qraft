@@ -18,7 +18,6 @@ export default function robots(): MetadataRoute.Robots {
           "/profile",
           "/auth/",
           "/welcome-mission",
-          "/sprint",
           "/dev/",
           "/series",
           "/u/",

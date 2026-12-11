@@ -5,7 +5,7 @@ import { isDisplayImageSrc } from "@/lib/problem-images";
 import type { NotePage } from "@/lib/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
 const SWIPE_PX = 48;
 
@@ -44,16 +44,14 @@ function PageBody({ page, index }: { page: NotePage; index: number }) {
 }
 
 export function NotePages({ pages, className = "" }: { pages: NotePage[]; className?: string }) {
+  const pagesKey = pages.map((page) => page.id).join("|");
+  return <NotePageViewer key={pagesKey} pages={pages} className={className} />;
+}
+
+function NotePageViewer({ pages, className }: { pages: NotePage[]; className?: string }) {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(0);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
-  const pagesKey = pages.map((p) => p.id).join("|");
-
-  useEffect(() => {
-    setIndex(0);
-    setDir(0);
-  }, [pagesKey]);
-
   if (!pages.length) return null;
 
   const last = pages.length - 1;

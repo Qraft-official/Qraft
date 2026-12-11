@@ -29,6 +29,20 @@ for (const problem of problems) {
   assert.equal(wrong.correct, false, path);
   assert.ok(!("explanation" in wrong), path);
 }
+const sample = problems[0];
+const reveal = await fetch(base + "/api/official-problems/explanation", {
+  method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ problemId: sample.id }),
+});
+assert.equal(reveal.status, 200);
+assert.deepEqual(Object.keys(await reveal.json()), ["explanation"]);
+const repeated = await Promise.all(Array.from({ length: 3 }, () => fetch(base + "/api/challenge/grade", {
+  method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ problemId: sample.id, answer: answers.get(sample.id).correctAnswer }),
+}).then((response) => response.json())));
+for (const response of repeated) assert.deepEqual(Object.keys(response).sort(), ["correct", "explanation", "graded"]);
+assert.ok(repeated.every((response) => response.correct === true));
+
 for (const path of ["/problem-sets", "/sprint", "/sprint/archive", "/sprint/stats"]) {
   const response = await fetch(base + path);
   assert.equal(response.status, 200, path);

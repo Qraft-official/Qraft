@@ -27,7 +27,7 @@ export default function SprintPage() {
     openPaywall,
     openComposer,
   } = useApp();
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState<number | null>(null);
   const [answer, setAnswer] = useState("");
   const [gradeLabel, setGradeLabel] = useState("");
   const [gradeBusy, setGradeBusy] = useState(false);
@@ -38,7 +38,7 @@ export default function SprintPage() {
   }, []);
 
   const livePost = officialPost.title ? officialPost : null;
-  const left = sprint.startedAt ? remainingMs(sprint.startedAt, now) : null;
+  const left = sprint.startedAt && now !== null ? remainingMs(sprint.startedAt, now) : null;
   const running = !!sprint.startedAt && !sprint.submittedAt && !sprint.timedOut;
 
   useEffect(() => {

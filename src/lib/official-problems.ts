@@ -22,7 +22,8 @@ function toPreview(problem: OfficialProblemRecord, detail = false): PublicProble
     isSprint: false,
     isOfficial: true,
     officialSourceId: problem.sourceId,
-    hints: detail ? [problem.hint] : undefined,
+    hints: detail ? problem.hint.split("\n") : undefined,
+    study: detail && "study" in problem ? problem.study : undefined,
     explanation: detail ? problem.explanation : undefined,
   };
 }

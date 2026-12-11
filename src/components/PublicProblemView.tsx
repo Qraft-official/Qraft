@@ -71,6 +71,12 @@ export function PublicProblemView({
         </p>
       </div>
       <PublicProblemCard preview={preview} heading="h1" />
+      {preview.study ? (
+        <aside aria-label="この問題で学ぶこと" className="border-b border-gray-800 px-4 py-4 text-sm leading-relaxed">
+          <p className="font-bold text-aha">この問題で学ぶこと</p>
+          <p className="mt-1 text-muted">{preview.study}</p>
+        </aside>
+      ) : null}
       {!preview.isOfficial ? (
         <div className="border-b border-gray-800 px-4 py-3 text-xs leading-relaxed text-muted">
           <span>Qraftユーザー投稿</span>

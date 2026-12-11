@@ -50,6 +50,7 @@ export type PublicProblemPreview = {
   imageAlt?: string;
   isOfficial?: boolean;
   officialSourceId?: string;
+  study?: string;
 };
 
 type PublicProblemRow = {

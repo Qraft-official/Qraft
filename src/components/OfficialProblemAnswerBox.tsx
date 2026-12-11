@@ -128,10 +128,10 @@ export function OfficialProblemAnswerBox({
           <summary className="min-h-11 cursor-pointer list-none text-sm font-black">ヒントを見る</summary>
           <div className="mt-3 space-y-2">
             {hints.map((hint, index) => (
-              <p key={hint} className="rounded-xl border border-gray-800 px-3 py-2 text-sm leading-relaxed">
-                <span className="mr-2 text-[11px] font-bold text-muted">ヒント{index + 1}</span>
-                {hint}
-              </p>
+              <div key={hint} className="rounded-xl border border-gray-800 px-3 py-2 text-sm leading-relaxed">
+                <p className="text-[11px] font-bold text-muted">ヒント{index + 1}</p>
+                <LatexText text={hint} />
+              </div>
             ))}
           </div>
         </details>

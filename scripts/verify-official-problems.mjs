@@ -18,8 +18,9 @@ assert.equal(problems.length, 40, "official problem count");
 assert.equal(new Set(problems.map((problem) => problem.id)).size, 40, "unique slugs");
 assert.equal(answers.length, 40, "official answer count");
 for (const problem of problems) {
+  assert.ok(!("explanation" in problem), "public data contains no explanation");
   assert.match(problem.sourceId, /^P\d{2}$/);
-  assert.ok(problem.title && problem.body && problem.hint && problem.explanation);
+  assert.ok(problem.title && problem.body && problem.hint && answersById.get(problem.id)?.explanation);
   assert.ok(problem.category && answersById.get(problem.id)?.correctAnswer);
   assert.ok(problem.difficultyLevel >= 1 && problem.difficultyLevel <= 4);
 }

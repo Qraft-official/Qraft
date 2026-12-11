@@ -10,6 +10,14 @@ import { difficultyLabel } from "@/lib/difficulty";
 import { isProblemAdEligibleId, isProblemIndexEligibleId } from "@/lib/public-routes";
 import Link from "next/link";
 
+const lessonLinks: Readonly<Record<string, { href: string; label: string } | undefined>> = {
+  "grid-shortest-routes": { href: "/guide/lab#grid-routes", label: "格子の最短経路を実験する" },
+  "grid-path-avoid-center": { href: "/guide/lab#grid-routes", label: "通行止めを作って経路数を比べる" },
+  "fixed-base-moving-point-area": { href: "/guide/lab#triangle-area", label: "頂点を動かして面積を比べる" },
+  "courtyard-diagonal-banner": { href: "/guide/lab#triangle-area", label: "三角形の底辺と高さを確かめる" },
+  "coin-stop-at-head": { href: "/guide/lab#coin-probability", label: "コインの確率を実験する" },
+};
+
 function modeLabel(preview: PublicProblemPreview) {
   if (preview.isSprint) return "PULSE";
   if (preview.mode === "challenge") return "Challenger";
@@ -41,6 +49,7 @@ export function PublicProblemView({
   const hasContent = Boolean(preview.title.trim() || preview.body.trim() || preview.photo || preview.pages?.length);
   const indexEligible = isProblemIndexEligibleId(preview.id);
   const adEligible = isProblemAdEligibleId(preview.id);
+  const lesson = lessonLinks[preview.id];
   const hints = preview.hints ?? [];
   const explanation = preview.explanation?.trim() ?? "";
   const jsonLd = {
@@ -86,13 +95,11 @@ export function PublicProblemView({
           <Link href="/contact" className="text-sky-400">この問題を報告</Link>
         </div>
       ) : null}
-      <ProblemDetailInteractions
-        preview={preview.isOfficial ? { ...preview, explanation: undefined } : preview}
-      />
+      <ProblemDetailInteractions preview={preview} />
       <section className="border-b border-gray-800 px-4 py-5">
         <p className="text-xs font-bold text-muted">
           {hints.length ? "ヒントあり · " : ""}
-          {explanation ? "解説あり · " : "解説枠あり · "}
+          {preview.isOfficial || explanation ? "解説あり · " : "解説枠あり · "}
           みんなの解法
         </p>
         {preview.isOfficial ? (
@@ -136,6 +143,13 @@ export function PublicProblemView({
           </Link>
         </div>
       </section>
+      {lesson ? (
+        <div className="border-b border-gray-800 px-4 py-4">
+          <Link href={lesson.href} className="inline-flex min-h-11 items-center font-bold text-aha underline">
+            {lesson.label}
+          </Link>
+        </div>
+      ) : null}
       <RelatedProblemCards items={related ?? []} />
       <GoogleAdSlot enabled={hasContent && adEligible} />
     </main>

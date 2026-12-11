@@ -18,6 +18,9 @@ export function PublicDiscover({
         <p className="mt-2 text-sm leading-relaxed text-[#c5cdd6]">
           ひらめきを競う問題SNSの公開フィードです。数学・物理・化学の問題を見つけ、自分で解き、みんなの結果や解法を楽しめます。未ログインでも問題文を読めます。解く・保存・フォロー・リアクションにはログインが必要です。
         </p>
+        <Link href="/guide/lab" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-aha/50 px-4 text-sm font-bold text-aha">
+          数学の実験を試す
+        </Link>
       </header>
       <OfficialProblemCollection problems={officialProblems} />
       <section className="border-b border-gray-800 px-4 py-5">

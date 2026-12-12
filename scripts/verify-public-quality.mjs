@@ -62,7 +62,17 @@ for (const problem of official) {
   const response = await get(`/p/${problem.id}`);
   assert.equal(response.status, 200, `${problem.id}: status`);
   const html = await response.text();
-  assert.ok(!html.includes(problem.explanation), `${problem.id}: explanation absent before grading`);
+  const answerRecord = officialAnswers.find((item) => item.id === problem.id);
+  assert.ok(answerRecord, `${problem.id}: server answer record exists`);
+  assert.equal(typeof answerRecord.explanation, "string", `${problem.id}: server explanation exists`);
+  assert.ok(answerRecord.explanation.length > 40, `${problem.id}: nonempty explanation fixture`);
+  assert.equal("explanation" in problem, false, `${problem.id}: public data excludes explanation`);
+  const protectedText = [answerRecord.explanation, ...answerRecord.explanation.split("\n").filter((line) => line.length > 28)];
+  for (const text of protectedText) {
+    for (const representation of [text, JSON.stringify(text).slice(1, -1), text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")]) {
+      assert.ok(!html.includes(representation), `${problem.id}: explanation absent before grading`);
+    }
+  }
   assert.doesNotMatch(html, /correct_answer|correctAnswer/, `${problem.id}: answer field absent`);
   assert.match(html, /rel="canonical"/i, `${problem.id}: canonical`);
   assert.match(html, /LearningResource/, `${problem.id}: structured data`);

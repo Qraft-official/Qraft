@@ -60,7 +60,10 @@ for (const path of new Set([...paths, ...mustIndex, ...mustNoindex, ...(profile 
       assert.ok(/noindex/i.test(indexing || robots));
       assert.ok(!paths.has(path));
     }
-    if (mustNoindex.includes(path)) assert.match(robots, /noindex/i);
+    if (mustNoindex.includes(path) || path === profile) {
+      assert.match(indexing, /noindex/i, "HTML robots");
+      assert.match(robots, /noindex/i, "HTTP robots");
+    }
     const scripts = /pagead\/js\/adsbygoogle\.js/.test(body);
     assert.equal(scripts, officialPaths.has(path), "unexpected ad script");
     if (officialPaths.has(path)) {

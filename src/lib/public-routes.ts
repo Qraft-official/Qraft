@@ -39,6 +39,18 @@ const OFFICIAL_PROBLEM_IDS = [
   "workshop-output-recurrence",
   "sample-box-interview",
   "dice-return-token",
+  "two-dice-sum-seven",
+  "trailing-zeros-fifty-factorial",
+  "round-robin-fifteen-games",
+  "two-digit-digit-rules",
+  "odd-sum-sequence",
+  "rectangular-box-diagonal",
+  "clock-hands-overlap-after-three",
+  "cube-drilled-through-volume",
+  "crane-turtle-eighteen",
+  "remainder-chinese-small",
+  "round-trip-average-speed",
+  "three-consecutive-sum-72",
 ] as const;
 
 /**

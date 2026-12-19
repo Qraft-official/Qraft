@@ -5,6 +5,7 @@ import { AppDialogHost } from "@/components/AppDialogHost";
 import { AppProvider } from "@/lib/store";
 import { AppShell } from "@/components/AppShell";
 import { AdSenseScript } from "@/components/AdSenseScript";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
 import { CANONICAL_ORIGIN, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/constants";
 import "./globals.css";
@@ -88,6 +89,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <AdSenseScript />
+        <GoogleAnalytics />
         <noscript>
           <div
             style={{

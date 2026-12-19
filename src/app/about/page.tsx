@@ -1,4 +1,4 @@
-import { CANONICAL_ORIGIN, PULSE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
+import { CANONICAL_ORIGIN, CONTACT_EMAIL, PULSE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -25,6 +25,32 @@ export default function AboutPage() {
       <p className="text-sm font-bold tracking-wide text-aha">Qraft（クラフト）</p>
       <h1 className="mt-2 text-2xl font-black text-white">Qraftについて</h1>
       <p className="mt-4 text-sm leading-relaxed text-[#c5cdd6]">{SITE_DESCRIPTION}</p>
+
+      <section className="mt-8 rounded-2xl border border-gray-800 bg-white/[0.025] p-5">
+        <h2 className="text-lg font-black">運営者情報</h2>
+        <dl className="mt-3 space-y-2 text-sm leading-relaxed text-[#c5cdd6]">
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt className="font-bold text-white sm:w-24 sm:shrink-0">サービス名</dt>
+            <dd>Qraft（クラフト）</dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt className="font-bold text-white sm:w-24 sm:shrink-0">運営者</dt>
+            <dd>森 太一（Qraft開発部）</dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt className="font-bold text-white sm:w-24 sm:shrink-0">連絡先</dt>
+            <dd>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-sky-400 hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt className="font-bold text-white sm:w-24 sm:shrink-0">ドメイン</dt>
+            <dd>qrafters.jp</dd>
+          </div>
+        </dl>
+      </section>
 
       <section className="mt-8 rounded-2xl border border-gray-800 bg-white/[0.025] p-5">
         <h2 className="text-lg font-black">目的と対象</h2>

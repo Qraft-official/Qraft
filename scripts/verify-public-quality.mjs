@@ -157,10 +157,10 @@ assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") || "", /xml/);
 const sitemap = await sitemapResponse.text();
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-assert.equal(locations.length, 73, "sitemap total");
+assert.equal(locations.length, 85, "sitemap total");
 assert.ok(locations.includes("https://qrafters.jp/guide"));
 assert.equal(locations.filter((url) => /\/blog\//.test(url)).length, 15, "blog article URLs");
-assert.equal(locations.filter((url) => /\/p\//.test(url)).length, 48, "problem URLs");
+assert.equal(locations.filter((url) => /\/p\//.test(url)).length, 60, "problem URLs");
 assert.equal(locations.filter((url) => /\/p\/[0-9a-f-]{36}$/.test(url)).length, 8, "reviewed UGC URLs");
 
 for (const location of locations) {

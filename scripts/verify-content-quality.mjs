@@ -26,7 +26,7 @@ const privacyPolicy = readFileSync(
   "utf8",
 );
 
-assert.equal(official.length, 40, "official problem count");
+assert.equal(official.length, 52, "official problem count");
 assert.equal(SEARCH_APPROVED_GENERAL_PROBLEM_IDS.length, 8, "reviewed general problem count");
 assert.equal(new Set(SEARCH_APPROVED_GENERAL_PROBLEM_IDS).size, 8, "reviewed IDs are unique");
 
@@ -65,4 +65,4 @@ assert.ok(guidePage.length > 5000, "beginner guide has substantial original cont
 assert.match(guidePage, /\/p\/three-people-truth-liar/);
 assert.match(privacyPolicy, /Google AdSense/);
 
-console.log("content quality: 40 official ad eligible; 8 reviewed UGC indexable but ad-free; unreviewed UGC readable but noindex/ad-free");
+console.log("content quality: 52 official ad eligible; 8 reviewed UGC indexable but ad-free; unreviewed UGC readable but noindex/ad-free");

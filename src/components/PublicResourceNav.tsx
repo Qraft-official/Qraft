@@ -19,6 +19,32 @@ export function PublicResourceNav() {
           →
         </span>
       </Link>
+      <nav className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="公開ページ">
+        <Link
+          href="/discover"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-700 bg-white/[0.03] px-3 text-center text-xs font-bold text-[#c5cdd6] hover:border-gray-500 hover:text-white"
+        >
+          公開問題
+        </Link>
+        <Link
+          href="/about"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-700 bg-white/[0.03] px-3 text-center text-xs font-bold text-[#c5cdd6] hover:border-gray-500 hover:text-white"
+        >
+          運営者情報
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-700 bg-white/[0.03] px-3 text-center text-xs font-bold text-[#c5cdd6] hover:border-gray-500 hover:text-white"
+        >
+          お問い合わせ
+        </Link>
+        <Link
+          href="/guide"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-700 bg-white/[0.03] px-3 text-center text-xs font-bold text-[#c5cdd6] hover:border-gray-500 hover:text-white"
+        >
+          はじめての方
+        </Link>
+      </nav>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Link
           href="/terms"

@@ -14,9 +14,9 @@ const choose = (n, k) => {
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const lcm = (a, b) => (a * b) / gcd(a, b);
 
-assert.equal(problems.length, 40, "official problem count");
-assert.equal(new Set(problems.map((problem) => problem.id)).size, 40, "unique slugs");
-assert.equal(answers.length, 40, "official answer count");
+assert.equal(problems.length, 52, "official problem count");
+assert.equal(new Set(problems.map((problem) => problem.id)).size, 52, "unique slugs");
+assert.equal(answers.length, 52, "official answer count");
 for (const problem of problems) {
   assert.ok(!("explanation" in problem), "public data contains no explanation");
   assert.match(problem.sourceId, /^P\d{2}$/);
@@ -117,7 +117,45 @@ const boxes = ["A", "B", "C"].filter((box) =>
 assert.equal(boxes.length, 1);
 const ties = range(1, 6).flatMap((red) => range(1, 6).filter((blue) => red === (blue % 2 ? blue : blue / 2)));
 const fraction = (a, b) => [a / gcd(a, b), b / gcd(a, b)].join("/");
+// P41–P52: independent recomputation from each problem's defining conditions.
+const diceSumSeven = range(1, 6).flatMap((a) => range(1, 6).filter((b) => a + b === 7));
+let factorialFiveFives = 0;
+for (let n = 1; n <= 50; n += 1) {
+  let m = n;
+  while (m % 5 === 0) { factorialFiveFives += 1; m /= 5; }
+}
+const roundRobin = range(1, 6).flatMap((a) => range(1, 6).filter((b) => a < b));
+const digitRules = range(10, 99).filter((n) => {
+  const a = Math.floor(n / 10), b = n % 10;
+  return a + b === 9 && a - b === 3;
+});
+assert.equal(digitRules.length, 1);
+const oddSum = range(0, 29).reduce((sum, i) => sum + (2 * i + 1), 0);
+const boxDiagonal = Math.sqrt(3 ** 2 + 4 ** 2 + 12 ** 2);
+const drilled = range(0, 26).filter((cell) => {
+  const [x, y, z] = [cell % 3, Math.floor(cell / 3) % 3, Math.floor(cell / 9)];
+  const centerAxes = [x, y, z].filter((v) => v === 1).length;
+  return centerAxes < 2;
+});
+const turtles = range(0, 18).filter((t) => 4 * t + 2 * (18 - t) === 50);
+assert.equal(turtles.length, 1);
+const remainders = range(10, 99).filter((n) => n % 3 === 2 && n % 5 === 3);
+const avgSpeed = (6 + 6) / (6 / 4 + 6 / 12);
+const triples = range(1, 100).filter((n) => (n - 1) + n + (n + 1) === 72);
+assert.equal(triples.length, 1);
 for (const [id, value] of Object.entries({
+  "two-dice-sum-seven": fraction(diceSumSeven.length, 36),
+  "trailing-zeros-fifty-factorial": factorialFiveFives,
+  "round-robin-fifteen-games": roundRobin.length,
+  "two-digit-digit-rules": digitRules[0],
+  "odd-sum-sequence": oddSum,
+  "rectangular-box-diagonal": boxDiagonal,
+  "clock-hands-overlap-after-three": fraction(90 * 2, 11),
+  "cube-drilled-through-volume": drilled.length,
+  "crane-turtle-eighteen": turtles[0],
+  "remainder-chinese-small": Math.min(...remainders),
+  "round-trip-average-speed": avgSpeed,
+  "three-consecutive-sum-72": triples[0] + 1,
   "two-stage-delivery": Math.min(...routeTimes("S")),
   "workshop-four-slots": workshop[0].indexOf("paper") + 1,
   "two-stamps-given-blue": fraction(bluePairs.filter(([a, b]) => a === b).length, bluePairs.length),

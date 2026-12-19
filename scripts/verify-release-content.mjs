@@ -55,4 +55,4 @@ const robots = await (await fetch(base + "/robots.txt")).text();
 assert.doesNotMatch(robots, /Disallow: \/sprint/);
 const lab = await (await fetch(base + "/guide/lab")).text();
 for (const id of ["grid-routes", "triangle-area", "coin-probability"]) assert.ok(lab.includes('id="' + id + '"'), id);
-console.log("Release content: 40 official URLs and grade paths, four noindex routes, sitemap and three lesson anchors passed");
+console.log("Release content: " + problems.length + " official URLs and grade paths, four noindex routes, sitemap and three lesson anchors passed");

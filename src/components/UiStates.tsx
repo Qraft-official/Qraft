@@ -22,7 +22,7 @@ export function EmptyState({
       {actionHref && actionLabel && (
         <Link
           href={actionHref}
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-aha px-4 text-sm font-black text-black"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-aha px-4 text-sm font-black text-black transition-transform active:scale-[0.98]"
         >
           {actionLabel}
         </Link>
@@ -31,7 +31,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-aha px-4 text-sm font-black text-black"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-aha px-4 text-sm font-black text-black transition-transform active:scale-[0.98]"
         >
           {actionLabel}
         </button>

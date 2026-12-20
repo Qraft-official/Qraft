@@ -152,7 +152,7 @@ export function AdPost({
                   <div className="mt-2 overflow-hidden rounded-2xl border border-sky-400/25 bg-[#101820]">
                     {ad.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={ad.image} alt="" className="max-h-56 w-full object-cover" />
+                      <img src={ad.image} alt="" loading="lazy" className="max-h-56 w-full object-cover" />
                     ) : (
                       <div className="flex min-h-[7.5rem] items-center justify-center bg-[linear-gradient(180deg,#15202b_0%,#0b1220_100%)] px-4 py-6">
                         <p className="text-center text-xs font-bold tracking-wide text-sky-200/80">

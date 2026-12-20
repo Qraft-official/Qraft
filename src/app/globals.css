@@ -382,6 +382,21 @@ select:focus-visible {
   min-width: var(--tap);
 }
 
+@keyframes qraft-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.qraft-page-enter {
+  animation: qraft-page-enter 0.25s ease-out;
+}
+
 .safe-bottom {
   padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
 }

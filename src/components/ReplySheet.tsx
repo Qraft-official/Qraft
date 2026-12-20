@@ -4,7 +4,7 @@ import { LatexText } from "@/lib/latex";
 import { useApp } from "@/lib/store";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CommentThread } from "./CommentThread";
 import { UserAvatar } from "./UserAvatar";
 
@@ -20,6 +20,18 @@ export function ReplySheet() {
     setText("");
     closeComposer();
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setText("");
+        closeComposer();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, closeComposer]);
 
   return (
     <AnimatePresence>

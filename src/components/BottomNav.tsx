@@ -14,6 +14,16 @@ const TABS = [
   { href: "/profile", label: "Profile", icon: User },
 ];
 
+function tapHaptic() {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(8);
+    }
+  } catch {
+    /* unsupported or denied */
+  }
+}
+
 export function BottomNav() {
   const path = usePathname();
   const { unreadNotificationCount, composer, premiumOpen, paywallOpen, feedbackOpen } = useApp();
@@ -57,9 +67,12 @@ export function BottomNav() {
               href={t.href}
               aria-label={t.label}
               aria-current={active ? "page" : undefined}
+              onClick={() => {
+                if (!active) tapHaptic();
+              }}
               className="flex min-h-14 min-w-0 w-full flex-col items-center justify-center gap-0.5 px-0.5"
             >
-              <span className={`relative flex h-6 w-6 items-center justify-center ${active ? "text-white" : "text-muted"}`}>
+              <span className={`relative flex h-6 w-6 items-center justify-center ${active ? "text-aha" : "text-muted"}`}>
                 <Icon size={20} strokeWidth={active ? 2.4 : 1.8} aria-hidden />
                 {notify && unreadNotificationCount > 0 && (
                   <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-black" />
@@ -67,7 +80,7 @@ export function BottomNav() {
               </span>
               <span
                 className={`max-w-full truncate text-center text-[10px] leading-none ${
-                  active ? "font-bold text-white" : "font-medium text-muted"
+                  active ? "font-bold text-aha" : "font-medium text-muted"
                 }`}
               >
                 {t.label}

@@ -260,6 +260,7 @@ type Store = {
   learnStreak: { current: number; longest: number };
   calendarDays: string[];
   refreshLearn: () => Promise<void>;
+  refreshFeed: () => Promise<void>;
   assignToSeries: (
     problemId: string,
     seriesId: string | null,
@@ -1842,6 +1843,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [supabaseUid, remotePosts]);
 
+  const refreshFeed = useCallback(async () => {
+    const remote = await loadRemoteFeed();
+    setRemotePosts(remote.posts);
+    setRemoteUsers((prev) => ({ ...prev, ...remote.profiles }));
+  }, []);
+
   const assignToSeries = useCallback(
     async (
       problemId: string,
@@ -2031,6 +2038,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     learnStreak,
     calendarDays,
     refreshLearn,
+    refreshFeed,
     assignToSeries,
     openComposer,
     closeComposer,

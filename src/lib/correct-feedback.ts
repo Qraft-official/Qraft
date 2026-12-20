@@ -149,6 +149,13 @@ export function playCorrectFeedback() {
     /* ignore */
   }
 
+  // Visual celebration listens for this; the cooldown above keeps it single-fire.
+  try {
+    if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("qraft:correct"));
+  } catch {
+    /* ignore */
+  }
+
   if (typeof window !== "undefined") {
     window.setTimeout(() => {
       playing = false;

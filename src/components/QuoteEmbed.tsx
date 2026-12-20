@@ -81,7 +81,7 @@ export function QuotedProblemPeek({ postId }: { postId: string }) {
         {body ? <LatexText text={body} className="text-[13px] leading-relaxed text-[#c5cdd6]" /> : null}
         {open && photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" className="mt-2 max-h-32 w-full rounded-lg object-contain" />
+          <img src={photo} alt="" loading="lazy" className="mt-2 max-h-32 w-full rounded-lg object-contain" />
         ) : null}
       </div>
     </div>

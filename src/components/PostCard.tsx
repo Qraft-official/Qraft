@@ -509,6 +509,7 @@ export function PostCard({
             <img
               src={post.photo}
               alt=""
+              loading="lazy"
               className="mt-3 h-auto w-full rounded-2xl border border-gray-800 object-contain"
             />
           )}

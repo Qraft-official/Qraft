@@ -40,6 +40,10 @@ const FocusBgm = dynamic(
   () => import("@/components/FocusBgm").then((m) => m.FocusBgm),
   { ssr: false },
 );
+const CorrectConfetti = dynamic(
+  () => import("@/components/CorrectConfetti").then((m) => m.CorrectConfetti),
+  { ssr: false },
+);
 
 function PublicChrome({ children, showResourceNav }: { children: React.ReactNode; showResourceNav: boolean }) {
   return (
@@ -197,6 +201,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <FocusBgm />
+        <CorrectConfetti />
         {capture}
         {children}
         {!hideChrome && !composer.open && (

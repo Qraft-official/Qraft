@@ -3,6 +3,7 @@ import { ProblemStudyBlocks } from "@/components/ProblemStudyBlocks";
 import { PublicProblemCard } from "@/components/PublicProblemCard";
 import { ProblemDetailInteractions } from "@/components/ProblemDetailInteractions";
 import { RelatedProblemCards } from "@/components/RelatedProblemCards";
+import { SwipeProblemNav } from "@/components/SwipeProblemNav";
 import type { PublicProblemPreview } from "@/lib/public-catalog";
 import type { RelatedProblemCard } from "@/lib/related-problems";
 import { CANONICAL_ORIGIN, SUBJECT_LABEL } from "@/lib/constants";
@@ -65,7 +66,8 @@ export function PublicProblemView({
   };
 
   return (
-    <main className="min-w-0 max-w-full overflow-x-hidden pb-10">
+    <SwipeProblemNav nextHref={related?.[0] ? `/p/${related[0].id}` : undefined}>
+    <main className="qraft-page-enter min-w-0 max-w-full overflow-x-hidden pb-10">
       {indexEligible ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       ) : null}
@@ -123,14 +125,14 @@ export function PublicProblemView({
           {preview.isOfficial ? (
             <Link
               href="/signup"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-aha px-5 text-sm font-black text-black"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-aha px-5 text-sm font-black text-black transition-transform active:scale-[0.98]"
             >
               Qraftを始める
             </Link>
           ) : (
             <Link
               href={`/login?next=/p/${encodeURIComponent(preview.id)}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-aha px-5 text-sm font-black text-black"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-aha px-5 text-sm font-black text-black transition-transform active:scale-[0.98]"
             >
               ログインして解答する
             </Link>
@@ -153,5 +155,6 @@ export function PublicProblemView({
       <RelatedProblemCards items={related ?? []} />
       <GoogleAdSlot enabled={hasContent && adEligible} />
     </main>
+    </SwipeProblemNav>
   );
 }

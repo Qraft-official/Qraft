@@ -32,6 +32,7 @@ import {
   fetchWeeklyReactionBoosts,
 } from "@/lib/weekly";
 import { DiscoverSkeleton, EmptyState } from "@/components/UiStates";
+import { PullToRefresh } from "@/components/PullToRefresh";
 import { WeeklyBoards } from "@/components/WeeklyBoards";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
@@ -118,7 +119,7 @@ function DiscoverInner({
   composingRef: MutableRefObject<boolean>;
   focusedRef: MutableRefObject<boolean>;
 }) {
-  const { posts, users, me, follows, toggleFollow, searchUsers, userOf, ratings, reposts, hydrateRemoteUsers, saved, lastAttempts, likes } = useApp();
+  const { posts, users, me, follows, toggleFollow, searchUsers, userOf, ratings, reposts, hydrateRemoteUsers, saved, lastAttempts, likes, refreshFeed, composer, premiumOpen, paywallOpen, feedbackOpen } = useApp();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -141,6 +142,7 @@ function DiscoverInner({
   const [rpcTotal, setRpcTotal] = useState(0);
   const [rpcError, setRpcError] = useState<string | null>(null);
   const [rpcLoading, setRpcLoading] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const statsSort = isDiscoverStatsSort(sort) && view === "posts";
 
@@ -151,7 +153,7 @@ function DiscoverInner({
 
   useEffect(() => {
     void fetchWeeklyReactionBoosts().then(setBoosts);
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     if (!filterOpen) return;
@@ -250,7 +252,12 @@ function DiscoverInner({
     return () => {
       cancelled = true;
     };
-  }, [statsSort, sort, subject, mode, level, qParam, hydrateRemoteUsers]);
+  }, [statsSort, sort, subject, mode, level, qParam, hydrateRemoteUsers, reloadKey]);
+
+  const refreshDiscover = useCallback(async () => {
+    await refreshFeed();
+    setReloadKey((k) => k + 1);
+  }, [refreshFeed, setReloadKey]);
 
   const matchedUsers = useMemo(() => {
     const n = filterQuery.toLowerCase().replace(/^@/, "");
@@ -324,6 +331,10 @@ function DiscoverInner({
   }, [statsSort, rpcLoading, rpcPosts.length, rpcTotal, sort, subject, mode, level, qParam, hydrateRemoteUsers]);
 
   return (
+    <PullToRefresh
+      onRefresh={refreshDiscover}
+      disabled={composer.open || premiumOpen || paywallOpen || feedbackOpen || filterOpen}
+    >
     <div className="mx-auto w-full max-w-[600px] overflow-x-hidden">
       <header className="sticky top-0 z-30 overflow-x-hidden border-b border-gray-800 bg-black/80 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
         <div className="flex items-center gap-2 px-3 pt-3 sm:px-4">
@@ -727,6 +738,7 @@ function DiscoverInner({
         </div>
       )}
     </div>
+    </PullToRefresh>
   );
 }
 
